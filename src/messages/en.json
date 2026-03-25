@@ -23,6 +23,7 @@
     "logout": "Sign out",
     "register": "Create account",
     "email": "Email",
+    "emailPlaceholder": "your@email.com",
     "password": "Password",
     "confirmPassword": "Confirm password",
     "name": "Name",
@@ -115,7 +116,8 @@
     "editor": "Editor",
     "remove": "Remove access",
     "pending": "Pending invite",
-    "collaborators": "Collaborators"
+    "collaborators": "Collaborators",
+    "owner": "Owner"
   },
   "history": {
     "title": "History",
@@ -147,11 +149,17 @@
     "tokenInvalid": "Invalid link."
   },
   "nav": {
+    "appName": "Shopping List",
     "dashboard": "Dashboard",
     "lists": "Lists",
     "history": "History",
     "categories": "Categories",
     "profile": "Profile",
     "settings": "Settings"
+  },
+  "pwa": {
+    "installTitle": "Install Shopping List",
+    "installDescription": "Access faster right from your home screen.",
+    "install": "Install"
   }
 }

@@ -71,7 +71,7 @@ export function LoginForm() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="seu@email.com"
+              placeholder={t("auth.emailPlaceholder")}
               required
             />
           </div>

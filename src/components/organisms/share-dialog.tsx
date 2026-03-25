@@ -115,7 +115,7 @@ export function ShareDialog({
           <div className="flex gap-2">
             <Input
               type="email"
-              placeholder="email@exemplo.com"
+              placeholder={t("auth.emailPlaceholder")}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
@@ -165,7 +165,7 @@ export function ShareDialog({
           </div>
           <div className="flex items-center gap-1.5">
             <Crown className="h-3.5 w-3.5 text-amber-500" />
-            <span className="text-xs text-muted-foreground">Owner</span>
+            <span className="text-xs text-muted-foreground">{t("share.owner")}</span>
           </div>
         </div>
 

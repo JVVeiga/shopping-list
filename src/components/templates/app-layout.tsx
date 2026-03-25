@@ -33,7 +33,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
         <div className="container mx-auto flex h-14 items-center justify-between px-4">
           <Link href="/painel" className="flex items-center gap-2 text-lg font-bold">
             <ShoppingCart className="h-5 w-5" />
-            <span className="hidden sm:inline">Lista de Compras</span>
+            <span className="hidden sm:inline">{t("nav.appName")}</span>
           </Link>
 
           {/* Desktop nav */}

@@ -23,6 +23,7 @@
     "logout": "Sair",
     "register": "Criar conta",
     "email": "E-mail",
+    "emailPlaceholder": "seu@email.com",
     "password": "Senha",
     "confirmPassword": "Confirmar senha",
     "name": "Nome",
@@ -115,7 +116,8 @@
     "editor": "Editor",
     "remove": "Remover acesso",
     "pending": "Convite pendente",
-    "collaborators": "Colaboradores"
+    "collaborators": "Colaboradores",
+    "owner": "Dono"
   },
   "history": {
     "title": "Histórico",
@@ -147,11 +149,17 @@
     "tokenInvalid": "Link inválido."
   },
   "nav": {
+    "appName": "Lista de Compras",
     "dashboard": "Painel",
     "lists": "Listas",
     "history": "Histórico",
     "categories": "Categorias",
     "profile": "Perfil",
     "settings": "Configurações"
+  },
+  "pwa": {
+    "installTitle": "Instalar Lista de Compras",
+    "installDescription": "Acesse mais rápido direto da tela inicial.",
+    "install": "Instalar"
   }
 }
