@@ -12,7 +12,8 @@ import { ConfirmDeleteDialog } from "@/components/organisms/confirm-delete-dialo
 import { Button } from "@/components/ui/button";
 import { formatCurrency } from "@/lib/utils";
 import { Link } from "@/i18n/routing";
-import { Trash2 } from "lucide-react";
+import { ShareDialog } from "@/components/organisms/share-dialog";
+import { Trash2, Users } from "lucide-react";
 
 export default function ListDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -43,6 +44,7 @@ export default function ListDetailPage({ params }: { params: Promise<{ id: strin
   }
 
   const [deleteOpen, setDeleteOpen] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
   async function handleDeleteList() {
     await listClient.delete(id);
@@ -90,6 +92,10 @@ export default function ListDetailPage({ params }: { params: Promise<{ id: strin
           {list.status === "ACTIVE" && (
             <AddItemForm onAdd={handleAddItem} />
           )}
+          <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setShareOpen(true)}>
+            <Users className="h-4 w-4" />
+            <span className="hidden sm:inline">{t("lists.share")}</span>
+          </Button>
           <Button variant="ghost" size="sm" className="text-destructive" onClick={() => setDeleteOpen(true)}>
             <Trash2 className="h-4 w-4" />
             <span className="hidden sm:inline">{t("lists.delete")}</span>
@@ -118,6 +124,17 @@ export default function ListDetailPage({ params }: { params: Promise<{ id: strin
           />
         </div>
       )}
+
+      {/* Share dialog */}
+      <ShareDialog
+        listId={id}
+        listName={list.name}
+        ownerId={list.ownerId}
+        ownerName={list.owner?.name}
+        ownerEmail={list.owner?.email}
+        open={shareOpen}
+        onOpenChange={setShareOpen}
+      />
 
       {/* Delete confirmation */}
       <ConfirmDeleteDialog
