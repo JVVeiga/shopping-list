@@ -47,4 +47,25 @@ export const listClient = {
     const res = await fetch(`${BASE_URL}/${id}`, { method: "DELETE" });
     if (!res.ok) throw new Error("Failed to delete list");
   },
+
+  async complete(id: string) {
+    const res = await fetch(`${BASE_URL}/${id}/complete`, { method: "POST" });
+    if (!res.ok) throw new Error("Failed to complete list");
+    const json = await res.json();
+    return json.data;
+  },
+
+  async duplicate(id: string) {
+    const res = await fetch(`${BASE_URL}/${id}/duplicate`, { method: "POST" });
+    if (!res.ok) throw new Error("Failed to duplicate list");
+    const json = await res.json();
+    return json.data;
+  },
+
+  async getHistory() {
+    const res = await fetch(`${BASE_URL}/history`);
+    if (!res.ok) throw new Error("Failed to fetch history");
+    const json = await res.json();
+    return json.data;
+  },
 };
