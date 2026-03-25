@@ -13,6 +13,7 @@ import {
   LogOut,
   User,
 } from "lucide-react";
+import { InstallPrompt } from "@/components/organisms/install-prompt";
 
 const navItems = [
   { href: "/painel", labelKey: "nav.dashboard", icon: LayoutDashboard },
@@ -109,6 +110,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           })}
         </div>
       </nav>
+      <InstallPrompt />
     </div>
   );
 }
