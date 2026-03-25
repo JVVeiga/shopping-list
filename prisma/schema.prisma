@@ -1,0 +1,178 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ListStatus {
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum ShareRole {
+  VIEWER
+  EDITOR
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts      Account[]
+  sessions      Session[]
+  lists         ShoppingList[]
+  sharedLists   ListShare[]
+  categories    Category[]
+  suggestions   ItemSuggestion[]
+  passwordResetTokens PasswordResetToken[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model PasswordResetToken {
+  id      String   @id @default(cuid())
+  email   String
+  token   String   @unique
+  expires DateTime
+
+  user User @relation(fields: [email], references: [email], onDelete: Cascade)
+
+  @@unique([email, token])
+}
+
+model ShoppingList {
+  id            String     @id @default(cuid())
+  name          String
+  description   String?
+  status        ListStatus @default(ACTIVE)
+  totalEstimate Decimal?   @db.Decimal(10, 2)
+  completedAt   DateTime?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  ownerId String
+  owner   User   @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  items  ListItem[]
+  shares ListShare[]
+
+  @@index([ownerId])
+  @@index([status])
+}
+
+model ListItem {
+  id             String   @id @default(cuid())
+  name           String
+  quantity       Decimal  @default(1) @db.Decimal(10, 3)
+  unit           String?
+  estimatedPrice Decimal? @db.Decimal(10, 2)
+  checked        Boolean  @default(false)
+  checkedAt      DateTime?
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  listId     String
+  list       ShoppingList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  categoryId String?
+  category   Category?    @relation(fields: [categoryId], references: [id])
+
+  @@index([listId])
+  @@index([categoryId])
+}
+
+model Category {
+  id        String  @id @default(cuid())
+  name      String
+  icon      String?
+  color     String?
+  isDefault Boolean @default(false)
+  sortOrder Int     @default(0)
+
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  items       ListItem[]
+  suggestions ItemSuggestion[]
+
+  @@unique([name, userId])
+  @@index([isDefault])
+}
+
+model ListShare {
+  id           String    @id @default(cuid())
+  role         ShareRole @default(VIEWER)
+  invitedEmail String?
+  acceptedAt   DateTime?
+  createdAt    DateTime  @default(now())
+
+  listId String
+  list   ShoppingList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  userId String
+  user   User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([listId, userId])
+  @@index([userId])
+  @@index([invitedEmail])
+}
+
+model ItemSuggestion {
+  id          String   @id @default(cuid())
+  itemName    String
+  frequency   Int      @default(1)
+  lastUsedAt  DateTime @default(now())
+  avgQuantity Decimal? @db.Decimal(10, 3)
+  avgPrice    Decimal? @db.Decimal(10, 2)
+
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  categoryId String?
+  category   Category? @relation(fields: [categoryId], references: [id])
+
+  @@unique([userId, itemName])
+  @@index([userId])
+}
