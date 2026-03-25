@@ -123,6 +123,8 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  body, [data-slot="dialog-popup"], [data-slot="sheet-content"], [data-slot="select-content"] {
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   }
   code, pre {

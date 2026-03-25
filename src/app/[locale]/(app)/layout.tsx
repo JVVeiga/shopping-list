@@ -1,8 +1,9 @@
 import { redirect } from "next/navigation";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
+import { AppLayout } from "@/components/templates/app-layout";
 
-export default async function AppLayout({
+export default async function Layout({
   children,
 }: {
   children: React.ReactNode;
@@ -13,9 +14,5 @@ export default async function AppLayout({
     redirect("/login");
   }
 
-  return (
-    <div className="min-h-screen bg-background">
-      <main className="container mx-auto px-4 py-8">{children}</main>
-    </div>
-  );
+  return <AppLayout>{children}</AppLayout>;
 }
