@@ -5,10 +5,13 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
 import { CategorySelect } from "@/components/molecules/category-select";
 import { UnitSelect } from "@/components/molecules/unit-select";
 import { CurrencyInput } from "@/components/molecules/currency-input";
+import { CategoryIcon } from "@/components/atoms/category-icon";
 import { useIsMobile } from "@/hooks/use-is-mobile";
+import { useSuggestions } from "@/hooks/use-suggestions";
 import { Plus } from "lucide-react";
 import {
   Dialog,
@@ -53,6 +56,7 @@ function ItemFormFields({
   const [unit, setUnit] = useState<string | null>(null);
   const [price, setPrice] = useState<number | null>(null);
   const [categoryId, setCategoryId] = useState<string | null>(null);
+  const { suggestions } = useSuggestions(name);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -74,7 +78,7 @@ function ItemFormFields({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="space-y-1.5">
+      <div className="space-y-1.5 relative">
         <Label className="text-xs">{t("items.name")}</Label>
         <Input
           placeholder={t("items.name")}
@@ -83,6 +87,31 @@ function ItemFormFields({
           required
           autoFocus
         />
+        {suggestions.length > 0 && name.length >= 2 && (
+          <div className="absolute z-50 top-full left-0 right-0 mt-1 rounded-md border bg-popover p-1 shadow-md max-h-48 overflow-y-auto">
+            {suggestions.map((s: any) => (
+              <button
+                key={s.id}
+                type="button"
+                className="flex w-full items-center justify-between rounded-sm px-2 py-1.5 text-sm hover:bg-accent transition-colors"
+                onClick={() => {
+                  setName(s.itemName);
+                  if (s.categoryId) setCategoryId(s.categoryId);
+                  if (s.avgQuantity) setQuantity(String(Number(s.avgQuantity)));
+                  if (s.avgPrice) setPrice(Number(s.avgPrice));
+                }}
+              >
+                <div className="flex items-center gap-2">
+                  {s.category && (
+                    <CategoryIcon icon={s.category.icon} color={s.category.color} name={s.category.name} />
+                  )}
+                  <span className="capitalize">{s.itemName}</span>
+                </div>
+                <Badge variant="secondary" className="text-xs">{s.frequency}x</Badge>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <div className="grid grid-cols-2 gap-3">
         <div>
