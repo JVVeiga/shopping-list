@@ -14,6 +14,7 @@ import { StatusDot } from "@/components/atoms/status-dot";
 import { CategoryIcon } from "@/components/atoms/category-icon";
 import { formatCurrency } from "@/lib/utils";
 import { Link } from "@/i18n/routing";
+import { DashboardSkeleton } from "@/components/atoms/page-skeleton";
 import {
   ShoppingCart,
   CheckCircle,
@@ -27,13 +28,7 @@ export default function DashboardPage() {
   const { data: session } = useSession();
   const { stats, isLoading } = useDashboard();
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <p className="text-muted-foreground">{t("common.loading")}</p>
-      </div>
-    );
-  }
+  if (isLoading) return <DashboardSkeleton />;
 
   return (
     <div className="space-y-6">

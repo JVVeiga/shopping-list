@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { formatCurrency } from "@/lib/utils";
 import { Copy, CalendarCheck } from "lucide-react";
+import { HistorySkeleton } from "@/components/atoms/page-skeleton";
 
 export default function HistoricoPage() {
   const t = useTranslations();
@@ -26,13 +27,7 @@ export default function HistoricoPage() {
     router.push(`/listas/${newList.id}`);
   }
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <p className="text-muted-foreground">{t("common.loading")}</p>
-      </div>
-    );
-  }
+  if (isLoading) return <HistorySkeleton />;
 
   return (
     <div className="space-y-6">

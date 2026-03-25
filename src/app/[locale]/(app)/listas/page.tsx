@@ -8,6 +8,7 @@ import { listClient } from "@/services/client/list.client";
 import { ListCard } from "@/components/organisms/list-card";
 import { CreateListDialog } from "@/components/organisms/create-list-dialog";
 import { Button } from "@/components/ui/button";
+import { ListsSkeleton } from "@/components/atoms/page-skeleton";
 
 export default function ListasPage() {
   const t = useTranslations();
@@ -21,13 +22,7 @@ export default function ListasPage() {
     router.push(`/listas/${newList.id}`);
   }
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <p className="text-muted-foreground">{t("common.loading")}</p>
-      </div>
-    );
-  }
+  if (isLoading) return <ListsSkeleton />;
 
   return (
     <div className="space-y-6">

@@ -14,6 +14,7 @@ import { formatCurrency } from "@/lib/utils";
 import { Link } from "@/i18n/routing";
 import { ShareDialog } from "@/components/organisms/share-dialog";
 import { CheckCircle, Copy, Trash2, Users } from "lucide-react";
+import { ListDetailSkeleton } from "@/components/atoms/page-skeleton";
 
 export default function ListDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
@@ -61,13 +62,7 @@ export default function ListDetailPage({ params }: { params: Promise<{ id: strin
     router.push("/listas");
   }
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center py-12">
-        <p className="text-muted-foreground">{t("common.loading")}</p>
-      </div>
-    );
-  }
+  if (isLoading) return <ListDetailSkeleton />;
 
   if (!list) {
     return (
